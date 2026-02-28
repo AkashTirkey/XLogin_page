@@ -5,6 +5,7 @@ const Login = () =>{
     const [username, setUserName] = useState("")
     const [password,setPassword] = useState("");
     const [message, setMessage] = useState("");
+    const [submitted, setSubmitted] = useState(false);
 
     const handleName = (e) =>{
         setUserName(e.target.value);
@@ -22,23 +23,27 @@ const Login = () =>{
             setMessage("Invalid username or password");
         }
 
+        setSubmitted(true);
+
     };
     return(
         <div>
             <h1>Login Page</h1>
-            <div>
-                <form action="">
+
+            {!submitted ? (
+                <form onSubmit={handleSubmit}>
                     <label htmlFor="" style={{display:"block"}}>
                         Username: <input type="text" placeholder="username"  required onChange={handleName} value={username}/>
                     </label>
                     <label htmlFor="">
                         Password: <input type="password" placeholder="password" required onChange={handlePass} value={password}/>
                     </label><br />
-                    <button type="submit" onClick={handleSubmit}>submit</button>
+                    <button type="submit">submit</button>
                 </form>
-
-                {message && <h3>{message}</h3>}
-            </div>
+            ) :(
+                <h3>{message}</h3>
+            )}
+            
         </div>
     )
 }
