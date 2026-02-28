@@ -32,12 +32,12 @@ const Login = () =>{
 
             {!submitted ? (
                 <form onSubmit={handleSubmit}>
-                    <label htmlFor="" style={{display:"block"}}>
-                        Username: <input type="text" placeholder="username"  required onChange={handleName} value={username}/>
-                    </label>
-                    <label htmlFor="">
-                        Password: <input type="password" placeholder="password" required onChange={handlePass} value={password}/>
-                    </label><br />
+                    <label>Username:</label>
+                         <input type="text" placeholder="username"  required onChange={handleName} value={username}/>
+                    <br />
+                    <label>Password:</label>
+                         <input type="password" placeholder="password" required onChange={handlePass} value={password}/>
+                    <br />
                     <button type="submit">submit</button>
                 </form>
             ) :(
